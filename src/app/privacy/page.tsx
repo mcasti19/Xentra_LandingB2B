@@ -41,7 +41,20 @@ export default function PrivacyPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-ink sm:text-xl">3. Finalidad y uso de la información</h2>
+        <h2 className="text-lg font-bold text-ink sm:text-xl">
+          3. Medición y tecnologías publicitarias
+        </h2>
+        <p>
+          Podemos utilizar parámetros de atribución (UTM) y el píxel de medición de Meta para
+          evaluar el rendimiento de nuestras campañas publicitarias y registrar eventos de
+          conversión (como visitas a la página, envío del formulario o contacto por WhatsApp). Puedes
+          limitar o bloquear las cookies de medición en cualquier momento desde la configuración de
+          tu navegador.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold text-ink sm:text-xl">4. Finalidad y uso de la información</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li>Coordinar la demostración de 20 minutos y activar tu prueba gratuita de 21 días.</li>
           <li>Responder consultas comerciales y de soporte enviadas por correo o WhatsApp.</li>
@@ -54,7 +67,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-ink sm:text-xl">4. Seguridad y conservación</h2>
+        <h2 className="text-lg font-bold text-ink sm:text-xl">5. Seguridad y conservación</h2>
         <p>
           La información enviada desde esta página se transmite de forma cifrada mediante HTTPS hacia
           nuestra API oficial y se almacena con controles de acceso restringido. Conservamos los
@@ -65,7 +78,7 @@ export default function PrivacyPage() {
 
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-ink sm:text-xl">
-          5. Tus derechos (acceso, rectificación y eliminación)
+          6. Tus derechos (acceso, rectificación y eliminación)
         </h2>
         <p>
           Puedes solicitar en cualquier momento conocer qué datos tenemos sobre tu empresa,
@@ -78,7 +91,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-ink sm:text-xl">6. Enlaces externos y contacto</h2>
+        <h2 className="text-lg font-bold text-ink sm:text-xl">7. Enlaces externos y contacto</h2>
         <p>
           Este sitio incluye enlaces hacia la aplicación privada (
           <a

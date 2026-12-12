@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { WhatsAppTrackLink } from "@/components/analytics/WhatsAppTrackLink";
 import {
   CONTACT_EMAIL,
   CRM_LOGIN_URL,
@@ -103,15 +104,13 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a
+                <WhatsAppTrackLink
                   href={WHATSAPP_HREF}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex min-h-10 items-center gap-2.5 text-sm text-white/85 transition-colors hover:text-white"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden />
                   <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
-                </a>
+                </WhatsAppTrackLink>
               </li>
             </ul>
             <p className="mt-3 text-xs leading-relaxed text-white/55">

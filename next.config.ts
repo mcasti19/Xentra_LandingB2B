@@ -10,13 +10,25 @@ function contentSecurityPolicy(): { name: string; value: string } {
     }
   })();
 
+  const hasMetaPixel = /^\d{10,20}$/.test((process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "").trim());
+
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
-    "script-src": ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : [])],
+    "script-src": [
+      "'self'",
+      "'unsafe-inline'",
+      ...(hasMetaPixel ? ["https://connect.facebook.net"] : []),
+      ...(dev ? ["'unsafe-eval'"] : []),
+    ],
     "style-src": ["'self'", "'unsafe-inline'"],
-    "img-src": ["'self'", "data:", "blob:"],
+    "img-src": ["'self'", "data:", "blob:", ...(hasMetaPixel ? ["https://www.facebook.com"] : [])],
     "font-src": ["'self'", "data:"],
-    "connect-src": ["'self'", apiOrigin, ...(dev ? ["ws:", "wss:"] : [])].filter(Boolean),
+    "connect-src": [
+      "'self'",
+      apiOrigin,
+      ...(hasMetaPixel ? ["https://connect.facebook.net", "https://www.facebook.com"] : []),
+      ...(dev ? ["ws:", "wss:"] : []),
+    ].filter(Boolean),
     "frame-src": ["'none'"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
