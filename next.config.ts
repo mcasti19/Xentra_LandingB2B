@@ -32,7 +32,7 @@ function contentSecurityPolicy(): { name: string; value: string } {
     "frame-src": ["'none'"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
-    "form-action": ["'self'"],
+    "form-action": ["'self'", ...(hasMetaPixel ? ["https://www.facebook.com"] : [])],
     "frame-ancestors": ["'none'"],
   };
 

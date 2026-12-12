@@ -8,8 +8,8 @@ import Image from "next/image";
 const links = [
   { href: "#sistema", label: "El sistema" },
   { href: "#reporte", label: "El reporte" },
-  { href: "#porque", label: "Por qué Xentra" },
   { href: "#roi", label: "Rentabilidad" },
+  { href: "#porque", label: "Por qué Xentra" },
   { href: "#planes", label: "Planes" },
 ];
 
