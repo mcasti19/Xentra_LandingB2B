@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input, fieldClasses } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CheckCircle, AlertTriangle } from "lucide-react";
+import { generateEventId, getStoredUtmParams, trackMetaEvent } from "@/lib/tracking";
 
 // ─── Schema Zod ────────────────────────────────────────────────────────────────
 // Los nombres coinciden 1 a 1 con el contrato de PublicB2BLeadRequest (Laravel).
@@ -39,16 +40,6 @@ interface ApiValidationError {
 
 const SERVER_FIELDS: ServerField[] = ["contact_name", "company_name", "email", "phone"];
 
-function getUtmParams(): Record<string, string> {
-  if (typeof window === "undefined") return {};
-  const params = new URLSearchParams(window.location.search);
-  return {
-    utm_source: params.get("utm_source") ?? "",
-    utm_medium: params.get("utm_medium") ?? "",
-    utm_campaign: params.get("utm_campaign") ?? "",
-  };
-}
-
 function FieldError({ message }: { message?: string }) {
   return message ? <span className="text-xs text-red-600">{message}</span> : null;
 }
@@ -77,13 +68,24 @@ export function LeadForm() {
       return;
     }
 
+    const utms = getStoredUtmParams();
+    const notesParts = [`Tipo de empresa: ${data.company_type}`];
+    if (utms.utm_content) {
+      notesParts.push(`Anuncio: ${utms.utm_content}`);
+    }
+    if (utms.utm_term) {
+      notesParts.push(`Término: ${utms.utm_term}`);
+    }
+
     const payload = {
       contact_name: data.contact_name,
       company_name: data.company_name,
       email: data.email,
       phone: data.phone,
-      message: `Tipo de empresa: ${data.company_type}`,
-      ...getUtmParams(),
+      message: notesParts.join(" | "),
+      utm_source: utms.utm_source,
+      utm_medium: utms.utm_medium,
+      utm_campaign: utms.utm_campaign,
       _gotcha: data._gotcha ?? "",
     };
 
@@ -94,7 +96,21 @@ export function LeadForm() {
         body: JSON.stringify(payload),
       });
 
-      if (response.status === 201 || response.status === 200) {
+      if (response.status === 201) {
+        trackMetaEvent(
+          "Lead",
+          {
+            content_name: "B2B Demo Request",
+            content_category: data.company_type,
+          },
+          generateEventId("b2b_lead")
+        );
+        reset();
+        setIsSuccess(true);
+        return;
+      }
+
+      if (response.status === 200) {
         reset();
         setIsSuccess(true);
         return;

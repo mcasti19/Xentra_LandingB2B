@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -10,6 +11,7 @@ const jakarta = Plus_Jakarta_Sans({
 const title = "Xentra CRM | El único CRM que te dice qué cliente necesita tu servicio primero";
 const description =
   "Xentra te trae los leads, inspecciona con el Fall Risk Score, cotiza en un clic y cierra y cobra. El sistema completo para empresas de aging in place. Un producto de SkyWeb Agency.";
+const metaDomainVerification = process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://xentracrm.com"),
@@ -53,6 +55,15 @@ export const metadata: Metadata = {
     description,
     images: ["/og-image.png"],
   },
+  ...(metaDomainVerification
+    ? {
+        verification: {
+          other: {
+            "facebook-domain-verification": metaDomainVerification,
+          },
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -62,7 +73,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${jakarta.variable} antialiased scroll-smooth`}>
-      <body className="min-h-screen flex flex-col font-sans">{children}</body>
+      <body className="min-h-screen flex flex-col font-sans">
+        {children}
+        <MetaPixel />
+      </body>
     </html>
   );
 }
