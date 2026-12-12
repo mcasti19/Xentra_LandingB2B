@@ -20,9 +20,9 @@ const COMPANY_TYPES = [
 ] as const;
 
 const formSchema = z.object({
-  contact_name: z.string().min(2, "Escribe tu nombre"),
-  company_name: z.string().min(2, "Escribe el nombre de tu empresa"),
-  email: z.string().email("Escribe un email válido"),
+  contact_name: z.string().min(2, "Escribe tu nombre").max(255),
+  company_name: z.string().min(2, "Escribe el nombre de tu empresa").max(255),
+  email: z.string().email("Escribe un email válido").max(255),
   phone: z.string().min(7, "Escribe un teléfono válido").max(50),
   company_type: z.enum(COMPANY_TYPES),
   // Honeypot: debe quedar vacío.
@@ -84,7 +84,7 @@ export function LeadForm() {
       phone: data.phone,
       message: `Tipo de empresa: ${data.company_type}`,
       ...getUtmParams(),
-      _gotcha: "",
+      _gotcha: data._gotcha ?? "",
     };
 
     try {
@@ -94,7 +94,7 @@ export function LeadForm() {
         body: JSON.stringify(payload),
       });
 
-      if (response.status === 201) {
+      if (response.status === 201 || response.status === 200) {
         reset();
         setIsSuccess(true);
         return;
