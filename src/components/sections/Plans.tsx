@@ -23,29 +23,29 @@ const plans = [
 
 export function Plans() {
   return (
-    <section id="planes" className="bg-mist py-20 lg:py-28 xl:py-32">
-      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
-        <h2 className="text-center text-3xl font-extrabold leading-[1.1] tracking-tight text-ink lg:text-5xl">
+    <section id="planes" className="bg-mist py-14 sm:py-20 lg:py-28 xl:py-32">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
+        <h2 className="text-balance text-center text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-ink sm:text-3xl lg:text-5xl">
           Empieza donde estás hoy
         </h2>
-        <p className="mx-auto mt-5 max-w-3xl text-center text-muted lg:text-lg xl:text-xl">
+        <p className="mx-auto mt-4 sm:mt-5 max-w-3xl text-center text-muted lg:text-lg xl:text-xl">
           Todos los planes incluyen Xentra configurado, el Fall Risk Score con reporte PDF,
           cotizaciones, contratos y seguimiento por email.
         </p>
-        <div className="mt-12 grid items-stretch gap-5 md:grid-cols-3 lg:mt-16 lg:gap-8">
+        <div className="mt-10 sm:mt-12 grid items-stretch gap-5 lg:mt-16 lg:grid-cols-3 lg:gap-8">
           {plans.map((p) => (
             <article
               key={p.name}
               className={cn(
-                "rounded-2xl p-6 lg:p-8 xl:p-10",
+                "mx-auto w-full max-w-xl rounded-2xl p-6 sm:p-7 lg:max-w-none lg:p-8 xl:p-10",
                 p.featured
-                  ? "bg-navy text-white shadow-xl md:-my-4 md:py-10 xl:py-12"
+                  ? "bg-navy text-white shadow-xl lg:-my-4 lg:py-10 xl:py-12"
                   : "border border-line bg-white text-ink"
               )}
             >
               <p
                 className={cn(
-                  "text-[11px] font-bold uppercase tracking-wider lg:text-xs",
+                  "text-xs font-bold uppercase tracking-wider",
                   p.featured ? "text-sky" : "text-muted"
                 )}
               >

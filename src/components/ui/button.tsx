@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 const base =
-  "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+  "inline-flex items-center justify-center text-center leading-snug rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
 
 const variants = {
   primary: "bg-brand text-white hover:bg-brand-600 shadow-lg shadow-brand/25",
@@ -11,9 +11,9 @@ const variants = {
 } as const
 
 const sizes = {
-  default: "h-10 px-4",
-  sm: "h-9 px-3",
-  lg: "h-12 px-6 text-base",
+  default: "min-h-11 px-4 py-2.5",
+  sm: "min-h-10 px-3.5 py-2",
+  lg: "min-h-12 px-5 py-3 text-base sm:px-6",
 } as const
 
 type Props = {

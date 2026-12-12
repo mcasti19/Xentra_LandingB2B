@@ -12,7 +12,7 @@ const links = [
 export function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-white/5">
-      <div className="mx-auto flex h-16 lg:h-20 max-w-370 items-center justify-between px-6 lg:px-12">
+      <div className="mx-auto flex h-16 lg:h-20 max-w-370 items-center justify-between px-4 sm:px-6 lg:px-12">
         <a href="#" aria-label="Xentra CRM, inicio">
           <Image
             src="/brand/xentra-horizontal-blanco.svg"
@@ -20,7 +20,7 @@ export function Navbar() {
             width={132}
             height={33}
             priority
-            className="h-8 w-auto lg:h-10"
+            className="h-7 w-auto sm:h-8 lg:h-10"
           />
         </a>
         <nav className="flex items-center gap-8 lg:gap-10">
@@ -33,7 +33,10 @@ export function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href="#demo" className={buttonClasses({ size: "sm" })}>
+          <a
+            href="#demo"
+            className={buttonClasses({ size: "default" }, "min-h-11 whitespace-nowrap px-4 text-sm sm:min-h-10")}
+          >
             Hablemos
           </a>
         </nav>

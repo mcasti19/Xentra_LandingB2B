@@ -133,19 +133,19 @@ export function LeadForm() {
   };
 
   return (
-    <section id="demo" className="bg-navy py-20 text-white lg:py-28 xl:py-32">
-      <div className="mx-auto grid max-w-[1480px] items-center gap-12 px-6 lg:gap-24 lg:px-12 lg:grid-cols-2">
+    <section id="demo" className="bg-navy py-14 text-white sm:py-20 lg:py-28 xl:py-32">
+      <div className="mx-auto grid max-w-[1480px] items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:gap-24 lg:px-12">
         <div>
-          <h2 className="text-3xl font-extrabold leading-[1.1] tracking-tight lg:text-5xl xl:text-[3.4rem]">
+          <h2 className="text-balance text-[1.75rem] font-extrabold leading-[1.1] tracking-tight sm:text-3xl lg:text-5xl xl:text-[3.4rem]">
             Mira Xentra en acción con tu empresa.
           </h2>
-          <p className="mt-5 max-w-xl text-white/70 lg:text-lg xl:text-xl xl:leading-relaxed">
+          <p className="mt-4 sm:mt-5 max-w-xl text-white/75 lg:text-lg xl:text-xl xl:leading-relaxed">
             Déjanos tus datos y en una demo de 20 minutos te mostramos una inspección real con el Fall
             Risk Score. Después activas tu prueba gratis de 21 días. En español y sin compromiso.
           </p>
         </div>
 
-        <div className="w-full rounded-2xl bg-white p-6 text-ink shadow-2xl shadow-black/30 md:p-8 lg:max-w-xl lg:justify-self-end xl:p-10">
+        <div className="mx-auto w-full max-w-xl rounded-2xl bg-white p-5 text-ink shadow-2xl shadow-black/30 sm:p-6 md:p-8 lg:mx-0 lg:justify-self-end xl:p-10">
           {isSuccess ? (
             <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 text-center" role="status">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50">
@@ -157,7 +157,7 @@ export function LeadForm() {
               </p>
               <button
                 onClick={() => setIsSuccess(false)}
-                className="mt-2 text-xs text-muted underline underline-offset-4 hover:text-ink"
+                className="mt-2 inline-flex min-h-11 items-center px-3 py-2 text-sm text-muted underline underline-offset-4 hover:text-ink"
               >
                 Enviar otra respuesta
               </button>
@@ -166,25 +166,25 @@ export function LeadForm() {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
               <div className="space-y-2">
                 <Label htmlFor="contact_name">Tu nombre</Label>
-                <Input id="contact_name" placeholder="Ej. María González" autoComplete="name" {...register("contact_name")} />
+                <Input id="contact_name" placeholder="Ej. María González" autoComplete="name" enterKeyHint="next" {...register("contact_name")} />
                 <FieldError message={errors.contact_name?.message} />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="company_name">Nombre de tu empresa</Label>
-                <Input id="company_name" autoComplete="organization" {...register("company_name")} />
+                <Input id="company_name" autoComplete="organization" enterKeyHint="next" {...register("company_name")} />
                 <FieldError message={errors.company_name?.message} />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" autoComplete="email" {...register("email")} />
+                <Input id="email" type="email" inputMode="email" autoComplete="email" enterKeyHint="next" {...register("email")} />
                 <FieldError message={errors.email?.message} />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="phone">Teléfono</Label>
-                <Input id="phone" type="tel" placeholder="+1" autoComplete="tel" {...register("phone")} />
+                <Input id="phone" type="tel" inputMode="tel" placeholder="+1" autoComplete="tel" enterKeyHint="next" {...register("phone")} />
                 <FieldError message={errors.phone?.message} />
               </div>
 

@@ -22,9 +22,16 @@ body {
   background: #ffffff;
   color: var(--color-ink);
   font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: clip;
   @apply antialiased selection:bg-brand/20;
 }
 
 section[id] {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
 }
