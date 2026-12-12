@@ -1,63 +1,69 @@
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
+const projects = [
+  "Rampas de acceso personalizadas",
+  "Remodelación de baños sin barreras",
+  "Instalación de salvaescaleras y ascensores",
+];
+
 export function ROI() {
   return (
-    <section className="py-24 bg-zinc-950">
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-zinc-50 mb-6">
-              Matemática Simple: Rentabilidad Innegable
-            </h2>
-            <p className="text-lg text-zinc-400">
-              Nuestro sistema no es un "gasto", es una inversión de flujo de caja positivo. Solo necesitas un cierre para que el servicio se pague solo por meses.
+    <section id="roi" className="bg-mist py-14 sm:py-20 lg:py-28 xl:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+        <h2 className="text-balance text-center text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-ink sm:text-3xl lg:text-5xl">
+          Matemática simple: rentabilidad innegable
+        </h2>
+        <p className="mx-auto mt-4 sm:mt-5 max-w-3xl text-center text-muted lg:text-lg xl:text-xl xl:leading-relaxed">
+          Nuestro sistema no es un &ldquo;gasto&rdquo;, es una inversión de
+          flujo de caja positivo. Solo necesitas un cierre para que el servicio
+          se pague solo por meses.
+        </p>
+
+        <div className="mt-10 sm:mt-12 grid overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl shadow-navy/10 lg:mt-16 lg:grid-cols-2">
+          <div className="bg-white p-6 sm:p-8 lg:p-12 xl:p-14">
+            <p className="text-sm sm:text-base font-semibold text-muted lg:text-lg">
+              Ticket promedio aging in place
             </p>
+            <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl xl:text-6xl">
+                $8k – $15k
+              </span>
+              <span className="text-sm text-muted lg:text-base">/ obra</span>
+            </p>
+            <ul className="mt-6 sm:mt-8 space-y-3.5 sm:space-y-4 lg:mt-10">
+              {projects.map((p) => (
+                <li
+                  key={p}
+                  className="flex items-center gap-3 text-sm sm:text-base text-ink lg:text-lg"
+                >
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-brand lg:h-6 lg:w-6" />
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl">
-            <div className="grid md:grid-cols-2">
-              {/* The Cost */}
-              <div className="p-6 md:p-12 border-b md:border-b-0 md:border-r border-zinc-800">
-                <h3 className="text-xl font-medium text-zinc-400 mb-2">Ticket Promedio Aging in Place</h3>
-                <div className="flex items-baseline gap-2 mb-8 flex-wrap">
-                  <span className="text-4xl md:text-5xl font-bold text-zinc-50 break-words">$8k - $15k</span>
-                  <span className="text-zinc-500">/ obra</span>
-                </div>
-                
-                <ul className="space-y-4">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-6 w-6 text-emerald-500 shrink-0" />
-                    <span className="text-zinc-300">Rampas de acceso personalizadas</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-6 w-6 text-emerald-500 shrink-0" />
-                    <span className="text-zinc-300">Remodelación de baños sin barreras</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-6 w-6 text-emerald-500 shrink-0" />
-                    <span className="text-zinc-300">Instalación de salvaescaleras y ascensores</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* The ROI */}
-              <div className="p-6 md:p-12 bg-zinc-900 relative overflow-hidden flex flex-col justify-center">
-                <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-[80px]"></div>
-                
-                <h3 className="text-xl md:text-2xl font-bold text-zinc-100 mb-6 relative z-10 leading-snug">
-                  Una sola obra cerrada paga múltiples meses de nuestro sistema y CRM.
-                </h3>
-                
-                <p className="text-zinc-400 mb-8 relative z-10">
-                  Imagina cerrar 3 o 4 de estas obras cada mes. La pregunta no es si puedes pagarlo, sino cuánto dinero estás dejando sobre la mesa por no tener un sistema de adquisición de leads de alta intención.
-                </p>
-                
-                <div className="flex items-center gap-4 text-emerald-400 font-semibold relative z-10">
-                  <span>Calcula tu ROI potencial en nuestra demo</span>
-                  <ArrowRight className="h-5 w-5" />
-                </div>
-              </div>
-            </div>
+          <div className="relative flex flex-col justify-center overflow-hidden bg-navy p-6 text-white sm:p-8 lg:p-12 xl:p-14">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/30 blur-3xl"
+            />
+            <h3 className="relative text-xl sm:text-2xl font-extrabold leading-snug lg:text-3xl">
+              Una sola obra cerrada paga múltiples meses de nuestro sistema y
+              CRM.
+            </h3>
+            <p className="relative mt-4 sm:mt-5 text-sm sm:text-base leading-relaxed text-white/75 lg:text-lg">
+              Imagina cerrar 3 o 4 de estas obras cada mes. La pregunta no es si
+              puedes pagarlo, sino cuánto dinero estás dejando sobre la mesa por
+              no tener un sistema de adquisición de leads de alta intención.
+            </p>
+            <a
+              href="#demo"
+              className="group relative mt-6 sm:mt-8 inline-flex items-center gap-2 py-2 text-sm sm:text-base font-semibold text-sky hover:text-white lg:text-lg"
+            >
+              Calcula tu ROI potencial en nuestra demo
+              <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+            </a>
           </div>
         </div>
       </div>
