@@ -21,6 +21,7 @@ function getServerSnapshot(): "desktop" | "mobile" | null {
 
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const isMutedRef = useRef(true);
   const viewport = useSyncExternalStore(
     subscribeViewport,
     getViewportSnapshot,
@@ -42,7 +43,7 @@ export function HeroVideo() {
     if (!video || !viewport) return;
 
     video.defaultMuted = true;
-    video.muted = isMuted;
+    video.muted = isMutedRef.current;
 
     const playPromise = video.play();
     if (playPromise !== undefined) {
@@ -50,7 +51,7 @@ export function HeroVideo() {
         setIsPlaying(false);
       });
     }
-  }, [viewport, isMuted]);
+  }, [viewport]);
 
   const toggleMute = () => {
     const video = videoRef.current;
@@ -58,6 +59,7 @@ export function HeroVideo() {
 
     const nextMuted = !video.muted;
     video.muted = nextMuted;
+    isMutedRef.current = nextMuted;
     setIsMuted(nextMuted);
 
     if (!nextMuted && video.paused) {
@@ -102,7 +104,22 @@ export function HeroVideo() {
             onPause={() => setIsPlaying(false)}
           />
         ) : (
-          <div className="aspect-[4/5] max-h-[58svh] w-full bg-[#060c20] lg:aspect-video lg:max-h-none" />
+          <picture className="block">
+            <source
+              media={DESKTOP_QUERY}
+              srcSet="/videos/hero-xentra-poster.webp"
+              type="image/webp"
+            />
+            <img
+              src="/videos/hero-xentra-mobile-poster.webp"
+              alt="Demostración de Xentra CRM: gestión de leads, Fall Risk Score y propuestas digitales"
+              width={720}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
+              className="block aspect-[4/5] max-h-[58svh] w-full object-cover lg:aspect-video lg:max-h-none"
+            />
+          </picture>
         )}
 
         {/* Discreet glassmorphic controls */}
