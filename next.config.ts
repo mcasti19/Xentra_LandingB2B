@@ -22,6 +22,7 @@ function contentSecurityPolicy(): { name: string; value: string } {
     ],
     "style-src": ["'self'", "'unsafe-inline'"],
     "img-src": ["'self'", "data:", "blob:", ...(hasMetaPixel ? ["https://www.facebook.com"] : [])],
+    "media-src": ["'self'"],
     "font-src": ["'self'", "data:"],
     "connect-src": [
       "'self'",
