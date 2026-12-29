@@ -1,19 +1,48 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
+function subscribeViewport(callback: () => void): () => void {
+  const mediaQuery = window.matchMedia(DESKTOP_QUERY);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getViewportSnapshot(): "desktop" | "mobile" {
+  return window.matchMedia(DESKTOP_QUERY).matches ? "desktop" : "mobile";
+}
+
+function getServerSnapshot(): "desktop" | "mobile" | null {
+  return null;
+}
 
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const viewport = useSyncExternalStore(
+    subscribeViewport,
+    getViewportSnapshot,
+    getServerSnapshot
+  );
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
 
+  const isDesktop = viewport === "desktop";
+  const videoSrc = isDesktop
+    ? "/videos/hero-xentra.mp4"
+    : "/videos/hero-xentra-mobile.mp4";
+  const posterSrc = isDesktop
+    ? "/videos/hero-xentra-poster.webp"
+    : "/videos/hero-xentra-mobile-poster.webp";
+
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !viewport) return;
 
     video.defaultMuted = true;
-    video.muted = true;
+    video.muted = isMuted;
 
     const playPromise = video.play();
     if (playPromise !== undefined) {
@@ -21,7 +50,7 @@ export function HeroVideo() {
         setIsPlaying(false);
       });
     }
-  }, []);
+  }, [viewport, isMuted]);
 
   const toggleMute = () => {
     const video = videoRef.current;
@@ -48,7 +77,7 @@ export function HeroVideo() {
   };
 
   return (
-    <div className="relative w-full max-w-2xl">
+    <div className="relative mx-auto w-full max-w-[440px] lg:max-w-none">
       {/* Subtle ambient electric-blue glow behind the frame */}
       <div
         aria-hidden
@@ -56,20 +85,25 @@ export function HeroVideo() {
       />
 
       <div className="relative overflow-hidden rounded-2xl bg-[#060c20] ring-1 ring-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
-        <video
-          ref={videoRef}
-          src="/videos/hero-xentra.mp4"
-          className="block aspect-video w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/videos/hero-xentra-poster.webp"
-          aria-label="Demostración de Xentra CRM: gestión de leads, Fall Risk Score y propuestas digitales"
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
-        />
+        {viewport ? (
+          <video
+            key={viewport}
+            ref={videoRef}
+            src={videoSrc}
+            className="block aspect-[4/5] max-h-[58svh] w-full object-cover lg:aspect-video lg:max-h-none"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={posterSrc}
+            aria-label="Demostración de Xentra CRM: gestión de leads, Fall Risk Score y propuestas digitales"
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+          />
+        ) : (
+          <div className="aspect-[4/5] max-h-[58svh] w-full bg-[#060c20] lg:aspect-video lg:max-h-none" />
+        )}
 
         {/* Discreet glassmorphic controls */}
         <div className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-white/15 bg-navy/80 p-1 backdrop-blur-md">
@@ -82,12 +116,12 @@ export function HeroVideo() {
             {isMuted ? (
               <>
                 <VolumeX className="h-3.5 w-3.5 text-sky" aria-hidden />
-                <span className="hidden sm:inline">Activar sonido</span>
+                <span>Activar sonido</span>
               </>
             ) : (
               <>
                 <Volume2 className="h-3.5 w-3.5 text-sky" aria-hidden />
-                <span className="hidden sm:inline">Sonido</span>
+                <span>Sonido</span>
               </>
             )}
           </button>
