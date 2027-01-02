@@ -118,6 +118,44 @@ export function generateEventId(prefix: string): string {
   return `${prefix}:${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
+function readCookie(name: string): string | undefined {
+  if (typeof document === "undefined") {
+    return undefined;
+  }
+
+  const entry = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith(`${name}=`));
+
+  if (!entry) {
+    return undefined;
+  }
+
+  const value = decodeURIComponent(entry.slice(name.length + 1)).trim();
+  return value || undefined;
+}
+
+export function getMetaCookies(): { fbp?: string; fbc?: string } {
+  if (typeof window === "undefined") {
+    return {};
+  }
+
+  const fbp = readCookie("_fbp");
+  let fbc = readCookie("_fbc");
+
+  if (!fbc) {
+    const fbclid = new URLSearchParams(window.location.search).get("fbclid")?.trim();
+    if (fbclid) {
+      fbc = `fb.1.${Math.floor(Date.now() / 1000)}.${fbclid}`;
+    }
+  }
+
+  return {
+    ...(fbp ? { fbp } : {}),
+    ...(fbc ? { fbc } : {}),
+  };
+}
+
 export function trackMetaEvent(
   eventName: MetaEventName,
   params?: MetaEventPayload,

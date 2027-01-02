@@ -11,6 +11,8 @@ function contentSecurityPolicy(): { name: string; value: string } {
   })();
 
   const hasMetaPixel = /^\d{10,20}$/.test((process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "").trim());
+  const hasTurnstile = Boolean((process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "").trim());
+  const turnstileOrigin = "https://challenges.cloudflare.com";
 
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
@@ -18,6 +20,7 @@ function contentSecurityPolicy(): { name: string; value: string } {
       "'self'",
       "'unsafe-inline'",
       ...(hasMetaPixel ? ["https://connect.facebook.net"] : []),
+      ...(hasTurnstile ? [turnstileOrigin] : []),
       ...(dev ? ["'unsafe-eval'"] : []),
     ],
     "style-src": ["'self'", "'unsafe-inline'"],
@@ -27,9 +30,10 @@ function contentSecurityPolicy(): { name: string; value: string } {
       "'self'",
       apiOrigin,
       ...(hasMetaPixel ? ["https://connect.facebook.net", "https://www.facebook.com"] : []),
+      ...(hasTurnstile ? [turnstileOrigin] : []),
       ...(dev ? ["ws:", "wss:"] : []),
     ].filter(Boolean),
-    "frame-src": ["'none'"],
+    "frame-src": hasTurnstile ? [turnstileOrigin] : ["'none'"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
     "form-action": ["'self'", ...(hasMetaPixel ? ["https://www.facebook.com"] : [])],
