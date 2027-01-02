@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input, fieldClasses } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CheckCircle, AlertTriangle } from "lucide-react";
-import { generateEventId, getStoredUtmParams, trackMetaEvent } from "@/lib/tracking";
+import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
+import { generateEventId, getMetaCookies, getStoredUtmParams, trackMetaEvent } from "@/lib/tracking";
 
 // ─── Schema Zod ────────────────────────────────────────────────────────────────
 // Los nombres coinciden 1 a 1 con el contrato de PublicB2BLeadRequest (Laravel).
@@ -47,6 +48,8 @@ function FieldError({ message }: { message?: string }) {
 export function LeadForm() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   const {
     register,
@@ -69,6 +72,8 @@ export function LeadForm() {
     }
 
     const utms = getStoredUtmParams();
+    const metaCookies = getMetaCookies();
+    const eventId = generateEventId("b2b_lead");
     const notesParts = [`Tipo de empresa: ${data.company_type}`];
     if (utms.utm_content) {
       notesParts.push(`Anuncio: ${utms.utm_content}`);
@@ -86,6 +91,13 @@ export function LeadForm() {
       utm_source: utms.utm_source,
       utm_medium: utms.utm_medium,
       utm_campaign: utms.utm_campaign,
+      utm_content: utms.utm_content,
+      utm_term: utms.utm_term,
+      fbp: metaCookies.fbp,
+      fbc: metaCookies.fbc,
+      event_id: eventId,
+      event_source_url: window.location.href,
+      cf_turnstile_response: turnstileToken || undefined,
       _gotcha: data._gotcha ?? "",
     };
 
@@ -103,9 +115,10 @@ export function LeadForm() {
             content_name: "B2B Demo Request",
             content_category: data.company_type,
           },
-          generateEventId("b2b_lead")
+          eventId
         );
         reset();
+        setTurnstileResetKey((count) => count + 1);
         setIsSuccess(true);
         return;
       }
@@ -117,6 +130,7 @@ export function LeadForm() {
       }
 
       if (response.status === 422) {
+        setTurnstileResetKey((count) => count + 1);
         const body: ApiValidationError = await response.json();
         let hasFieldError = false;
         for (const field of SERVER_FIELDS) {
@@ -127,7 +141,8 @@ export function LeadForm() {
           }
         }
         if (!hasFieldError) {
-          setErrorBanner(body.message ?? "Revisa los datos e inténtalo de nuevo.");
+          const turnstileMsg = body.errors?.cf_turnstile_response?.[0];
+          setErrorBanner(turnstileMsg ?? body.message ?? "Revisa los datos e inténtalo de nuevo.");
         }
         return;
       }
@@ -218,6 +233,8 @@ export function LeadForm() {
 
               {/* Honeypot: oculto para personas, atrapa bots */}
               <input type="text" {...register("_gotcha")} style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
+
+              <TurnstileWidget onVerify={setTurnstileToken} resetKey={turnstileResetKey} />
 
               {errorBanner && (
                 <div role="alert" className="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
